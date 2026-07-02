@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact & Purchase – AutoElite</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="content.css">
+
+</head>
+<body>
+ 
+
+<div id="login-success-toast">
+  <span class="lst-icon">✓</span>
+  <div class="lst-text">
+    <strong>You're logged in!</strong>
+    <span>Welcome back — complete your order below.</span>
+  </div>
+</div>
+
+<nav>
+  <a href="product.html">Home</a>
+  <a href="product.html">Products</a>
+  <a href="contact.html" class="active">Contact</a>
+</nav>
+ 
+<div class="back-bar" id="back-bar">
+  <a href="javascript:history.back()" class="back-btn">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M5 12l7 7M5 12l7-7"/></svg>
+    Back
+  </a>
+</div>
+ 
+
+<div class="order-banner" id="order-banner">
+  <div class="order-banner-inner">
+    <div class="order-banner-icon">🚗</div>
+    <div class="order-banner-text">
+      <p>Ordering</p>
+      <strong id="banner-car-name">—</strong>
+    </div>
+    <div class="order-banner-price" id="banner-car-price">—</div>
+  </div>
+</div>
+ 
+
+<div class="form-card" id="form-card">
+  <div class="form-inner">
+    <h2 class="form-title">Complete Your Order</h2>
+    <p class="form-subtitle">Fill in your details and we will contact you within 24 hours</p>
+ 
+    <div class="section-label">Personal Information</div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>First Name</label>
+        <input type="text" id="fname" placeholder="Ahmed" required>
+      </div>
+      <div class="form-group">
+        <label>Last Name</label>
+        <input type="text" id="lname" placeholder="Mohamed" required>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="email" placeholder="ahmed@email.com" required>
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" id="phone" placeholder="+20 1XX XXX XXXX" required>
+      </div>
+    </div>
+ 
+    <hr class="divider">
+    <div class="section-label">Order Details</div>
+ 
+    <div class="form-row">
+      <div class="form-group">
+        <label>Selected Car</label>
+        <input type="text" id="car-input" placeholder="No car selected" readonly>
+      </div>
+      <div class="form-group">
+        <label>Payment Method</label>
+        <select id="payment">
+          <option value="">Select method…</option>
+          <option value="cash">Cash</option>
+          <option value="installment">Bank Installment</option>
+          <option value="bank">Bank Transfer</option>
+          <option value="leasing">Leasing</option>
+        </select>
+      </div>
+    </div>
+ 
+    <div class="form-group">
+      <label>City / Delivery Location</label>
+      <input type="text" id="city" placeholder="Cairo, Giza, Alexandria…">
+    </div>
+ 
+    <div class="form-group">
+      <label>Additional Notes</label>
+      <textarea id="notes" placeholder="Any specific requirements, preferred color, accessories…"></textarea>
+    </div>
+ 
+    <div class="terms-row">
+      <input type="checkbox" id="terms">
+      <label for="terms">I agree to the <span>Terms & Conditions</span> and confirm the order information is correct.</label>
+    </div>
+ 
+    <button class="send-btn" id="send-btn" onclick="submitOrder()">SEND ORDER</button>
+  </div>
+</div>
+ 
+
+ 
+<footer>© 2025 AutoElite — Premium Car Showroom</footer>
+
+
+<script src="contact.js"></script>
+
+
+
+
+</body>
+</html>

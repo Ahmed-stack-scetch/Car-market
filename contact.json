@@ -1,0 +1,221 @@
+{
+  "contacts": [
+    {
+      "name": "Ahmed Ashraf",
+      "email": "ahmed.ashraf.salem91@gmail.com",
+      "phone": "01013606019",
+      "product": "BMW - 50000 $",
+      "date": "2026-05-07T21:12:44.385Z",
+      "id": "jbJlMG1ypfg"
+    },
+    {
+      "firstName": "Ali",
+      "lastName": "Ashraf",
+      "email": "ahmed.ashraf.salim19@gmail.com",
+      "phone": "+201013606019",
+      "product": "Mercedes-AMG GT",
+      "paymentMethod": "installment",
+      "date": "2026-05-18T22:31:47.167Z",
+      "id": "eTgzDtA34dI"
+    },
+    {
+      "test": "test",
+      "id": "QzrkKwb5_co"
+    },
+    {
+      "test": "test",
+      "id": "BjU5uBRIj4Y"
+    },
+    {
+      "firstName": "Ali",
+      "lastName": "Ashraf",
+      "email": "ahmed.ashraf.salim19@gmail.com",
+      "phone": "+201013606019",
+      "product": "Mercedes-AMG GT",
+      "paymentMethod": "cash",
+      "date": "2026-05-18T23:20:27.422Z",
+      "id": "0JjEHkYU8yg"
+    },
+    {
+      "firstName": "Ali",
+      "lastName": "Ashraf",
+      "email": "ahmed.ashraf.salim19@gmail.com",
+      "phone": "+201013606019",
+      "product": "Ferrari F8 Tributo",
+      "paymentMethod": "bank",
+      "date": "2026-05-19T00:09:00.643Z",
+      "id": "DRG3rhCaX2I"
+    },
+    {
+      "firstName": "Ali",
+      "lastName": "Ashraf",
+      "email": "ahmed.ashraf.salim19@gmail.com",
+      "phone": "+201013606019",
+      "product": "Kia Sportage NQ5",
+      "paymentMethod": "cash",
+      "date": "2026-05-20T09:20:04.819Z",
+      "id": "f69sUF2YArw"
+    },
+    {
+      "firstName": "esam",
+      "lastName": "ali",
+      "email": "esamee22@gmail.com",
+      "phone": "+201013606019",
+      "product": "Ferrari F8 Tributo",
+      "paymentMethod": "cash",
+      "date": "2026-05-20T19:51:26.494Z",
+      "id": "tdEGAv0j_vM"
+    },
+    {
+      "firstName": "nada",
+      "lastName": "ali",
+      "email": "nada@gmail.com",
+      "phone": "+201013606019",
+      "product": "Ferrari F8 Tributo",
+      "paymentMethod": "cash",
+      "date": "2026-05-20T19:52:37.211Z",
+      "id": "YryZRtnBdvg"
+    },
+    {
+      "firstName": "nada",
+      "lastName": "ali",
+      "email": "nada@gmail.com",
+      "phone": "+201013606019",
+      "product": "Ferrari F8 Tributo",
+      "paymentMethod": "cash",
+      "date": "2026-05-20T20:40:56.776Z",
+      "id": "rBf63cwCz7o"
+    },
+    {
+      "firstName": "Ahmed",
+      "lastName": "Ashraf",
+      "email": "ahmed.ashraf.salim19@gmail.com",
+      "phone": "+201013606019",
+      "product": "BMW M5 F90",
+      "paymentMethod": "bank",
+      "date": "2026-05-20T21:10:41.598Z",
+      "id": "-Kvsfb3efRU"
+    },
+    {
+      "firstName": "Ahmed",
+      "lastName": "Ashraf",
+      "email": "ahmed.ashraf.salim19@gmail.com",
+      "phone": "+201013606019",
+      "product": "BMW M5 F90",
+      "paymentMethod": "bank",
+      "date": "2026-05-20T21:11:07.248Z",
+      "id": "7sJuLCSj92A"
+    },
+    {
+      "firstName": "Ahmed",
+      "lastName": "Ashraf",
+      "email": "ahmed.ashraf.salim19@gmail.com",
+      "phone": "+201013606019",
+      "product": "Kia Sportage NQ5",
+      "paymentMethod": "cash",
+      "date": "2026-05-20T21:50:25.167Z",
+      "id": "BUX_1BYhqVE"
+    },
+    {
+      "firstName": "Ahmed",
+      "lastName": "Ashraf",
+      "email": "ahmed.ashraf.salim19@gmail.com",
+      "phone": "+201013606019",
+      "product": "Kia Sportage NQ5",
+      "paymentMethod": "installment",
+      "date": "2026-05-20T21:54:04.328Z",
+      "id": "E-uuVgf0ZZM"
+    },
+    {
+      "firstName": "Ahmed",
+      "lastName": "Ashraf",
+      "email": "ahmed.ashraf.salim19@gmail.com",
+      "phone": "+201013606019",
+      "product": "Kia Sportage NQ5",
+      "paymentMethod": "cash",
+      "date": "2026-05-20T21:54:48.241Z",
+      "id": "964BHxr5XWY"
+    },
+    {
+      "firstName": "Ahmed",
+      "lastName": "Ashraf",
+      "email": "ahmed.ashraf.salim19@gmail.com",
+      "phone": "+201013606019",
+      "product": "Kia Sportage NQ5",
+      "paymentMethod": "cash",
+      "date": "2026-05-20T21:55:15.121Z",
+      "id": "j2O0YC6UeHo"
+    },
+    {
+      "firstName": "Ahmed",
+      "lastName": "Ashraf",
+      "email": "ahmed.ashraf.salim19@gmail.com",
+      "phone": "+201013606019",
+      "product": "Kia Sportage NQ5",
+      "paymentMethod": "bank",
+      "date": "2026-05-20T21:57:01.784Z",
+      "id": "rK4NfBrSrac"
+    },
+    {
+      "firstName": "dvsvwsv",
+      "lastName": "Ashraf",
+      "email": "ahmed.ashraf.salim19@gmail.com",
+      "phone": "+201013606019",
+      "product": "Kia Sportage NQ5",
+      "paymentMethod": "cash",
+      "date": "2026-05-22T00:31:56.399Z",
+      "id": "0HnVu6idYxI"
+    },
+    {
+      "firstName": "asd",
+      "lastName": "Ashraf",
+      "email": "ahmed.ashraf.salim19@gmail.com",
+      "phone": "+201013606019",
+      "product": "Mercedes-AMG GT",
+      "paymentMethod": "cash",
+      "date": "2026-05-22T00:32:58.150Z",
+      "id": "VhFI7HJAYmk"
+    },
+    {
+      "firstName": "npa",
+      "lastName": "mpl",
+      "email": "ahmed.ashraf.salim19@gmail.com",
+      "phone": "+201013606019",
+      "product": "Audi S7",
+      "paymentMethod": "installment",
+      "date": "2026-05-22T23:54:42.787Z",
+      "id": "237VtuvmPKQ"
+    },
+    {
+      "firstName": "dvsasdbfd",
+      "lastName": "gseg",
+      "email": "ahmed.ashraf.salim66@gmail.com",
+      "phone": "01013606019",
+      "product": "Ferrari F8 Tributo",
+      "paymentMethod": "installment",
+      "date": "2026-05-23T00:01:35.441Z",
+      "id": "1ugMFyaQQVs"
+    },
+    {
+      "firstName": "add",
+      "lastName": "svdv",
+      "email": "ahmed.ashraf.salim66@gmail.com",
+      "phone": "01013606019",
+      "product": "Mercedes-AMG GT",
+      "paymentMethod": "cash",
+      "date": "2026-05-23T06:00:08.703Z",
+      "id": "Rc7Hn2o7_DM"
+    },
+    {
+      "firstName": "add",
+      "lastName": "svdv",
+      "email": "ahmed.ashraf.salim66@gmail.com",
+      "phone": "01013606019",
+      "product": "Audi S7",
+      "paymentMethod": "cash",
+      "date": "2026-05-23T06:01:31.639Z",
+      "id": "wJDdHRCG4nQ"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

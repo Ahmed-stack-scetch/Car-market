@@ -1,0 +1,77 @@
+{
+  "cars": [
+    {
+      "id": "1",
+      "image": "https://images.unsplash.com/photo-1555215695-3004980ad54e?w=600&q=80",
+      "name": "BMW M5 F90",
+      "price": 50000,
+      "description": "Premium luxury car",
+      "carKey": "bmw"
+    },
+    {
+      "id": "2",
+      "image": "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=600&q=80",
+      "name": "Audi S7",
+      "price": 45000,
+      "description": "Luxury executive sportback",
+      "carKey": "audi"
+    },
+    {
+      "id": "4",
+      "image": "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=600&q=80",
+      "name": "Mercedes AMG",
+      "price": 60000,
+      "description": "High-performance supercar",
+      "carKey": "mercedes"
+    },
+    {
+      "id": "5",
+      "image": "https://images.unsplash.com/photo-1617788138017-80ad40651399?w=600&q=80",
+      "name": "Kia Sportage NQ5",
+      "price": 80000,
+      "description": "Family SUV car",
+      "carKey": "kia"
+    },
+    {
+      "id": "7",
+      "image": "https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=600&q=80",
+      "name": "Lamborghini Urus",
+      "price": 220000,
+      "description": "Super SUV beast",
+      "carKey": "lamborghini"
+    },
+    {
+      "id": "8",
+      "image": "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80",
+      "name": "Range Rover Sport",
+      "price": 95000,
+      "description": "Ultimate luxury off-roader",
+      "carKey": "range"
+    },
+    {
+      "id": "9",
+      "image": "https://images.unsplash.com/photo-1592198084033-aade902d1aae?w=600&q=80",
+      "name": "Ferrari F8 Tributo",
+      "price": 280000,
+      "description": "Pure Italian passion",
+      "carKey": "ferrari"
+    },
+    {
+      "name": "Marcedes",
+      "price": 12421412,
+      "image": "m2.jpg",
+      "description": "Premium automobile",
+      "isNew": true,
+      "id": "8be1JVnGZ8c"
+    },
+    {
+      "name": "sfdgd",
+      "price": 43243,
+      "image": "m2.jpg",
+      "description": "car",
+      "isNew": true,
+      "id": "60mwl_N3xYc"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

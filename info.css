@@ -1,0 +1,268 @@
+
+  :root {
+    --bg: #0a0a0a;
+    --surface: #111;
+    --card: #161616;
+    --border: #2a2a2a;
+    --red: #e01010;
+    --red-glow: rgba(224,16,16,0.2);
+    --white: #f0f0f0;
+    --muted: #888;
+    --green: #22c55e;
+    --orange: #f97316;
+  }
+ 
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+ 
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Outfit', sans-serif;
+    min-height: 100vh;
+  }
+ 
+  nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 48px;
+    padding: 22px 40px;
+    background: rgba(10,10,10,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  nav a {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    position: relative;
+    transition: color 0.2s;
+  }
+  nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 0; height: 2px;
+    background: var(--red);
+    transition: width 0.25s ease;
+  }
+  nav a:hover { color: var(--red); }
+  nav a:hover::after { width: 100%; }
+ 
+  .back-bar {
+    max-width: 1100px;
+    margin: 28px auto 0;
+    padding: 0 32px;
+  }
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .back-btn:hover { color: var(--red); }
+  .back-btn svg { width: 16px; height: 16px; }
+ 
+  /* MAIN LAYOUT */
+  .detail-wrapper {
+    max-width: 1100px;
+    margin: 30px auto 60px;
+    padding: 0 32px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+ 
+  /* LEFT – image + gallery feel */
+  .img-col { position: relative; }
+  .main-img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    display: block;
+    transition: transform 0.4s ease;
+  }
+  .img-col:hover .main-img { transform: scale(1.015); }
+  .img-overlay {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 120px;
+    background: linear-gradient(transparent, rgba(0,0,0,0.85));
+    border-radius: 0 0 16px 16px;
+    pointer-events: none;
+  }
+  .badge {
+    position: absolute;
+    top: 16px; right: 16px;
+    background: var(--red);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 20px;
+  }
+ 
+  /* RIGHT – info */
+
+  .car-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    letter-spacing: 0.06em;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .car-type-tag {
+    display: inline-block;
+    background: rgba(224,16,16,0.12);
+    color: var(--red);
+    border: 1px solid rgba(224,16,16,0.3);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 18px;
+  }
+  .price-tag {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--red);
+    margin-bottom: 24px;
+    text-shadow: 0 0 20px var(--red-glow);
+  }
+ 
+  /* SPECS */
+  .specs-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .spec-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    transition: border-color 0.2s;
+  }
+  .spec-item:hover { border-color: var(--red); }
+  .spec-label {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .spec-value {
+    font-size: 15px;
+    font-weight: 600;
+  }
+ 
+  /* PROS & CONS */
+  .pros-cons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .pros, .cons {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 16px;
+    border: 1px solid var(--border);
+  }
+  .pros { border-top: 3px solid var(--green); }
+  .cons { border-top: 3px solid var(--orange); }
+  .pros h4 { color: var(--green); font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 10px; }
+  .cons h4 { color: var(--orange); font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 10px; }
+  .pros ul, .cons ul { list-style: none; }
+  .pros ul li, .cons ul li {
+    font-size: 13px;
+    color: var(--white);
+    padding: 4px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .pros ul li:last-child, .cons ul li:last-child { border-bottom: none; }
+  .pros ul li::before { content: '✓'; color: var(--green); font-weight: 700; }
+  .cons ul li::before { content: '✗'; color: var(--orange); font-weight: 700; }
+ 
+  /* ADD BUTTON */
+  .add-btn {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    background: var(--red);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    letter-spacing: 0.15em;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 4px 24px var(--red-glow);
+    margin-top: 8px;
+  }
+  .add-btn:hover {
+    background: #ff2222;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(224,16,16,0.4);
+  }
+  .add-btn:active { transform: translateY(0); }
+ 
+  /* DESCRIPTION */
+  .description-section {
+    max-width: 1100px;
+    margin: 0 auto 60px;
+    padding: 0 32px;
+  }
+  .description-section h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 0.08em;
+    color: var(--red);
+    margin-bottom: 16px;
+  }
+  .description-section p {
+    color: #bbb;
+    line-height: 1.8;
+    font-size: 15px;
+    border-left: 3px solid var(--border);
+    padding-left: 20px;
+  }
+ 
+  footer {
+    text-align: center;
+    padding: 24px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 13px;
+  }
+ 
+  @media (max-width: 768px) {
+    .detail-wrapper { grid-template-columns: 1fr; }
+    .pros-cons { grid-template-columns: 1fr; }
+    .specs-grid { grid-template-columns: 1fr 1fr; }
+  }

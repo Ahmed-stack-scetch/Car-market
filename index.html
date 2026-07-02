@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en"></html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Market</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="home.css">
+    
+</head>
+<body>
+ 
+   
+    <div id="login-overlay">
+        <div id="login-modal">
+            <div class="corner-accent ca-tl"></div>
+            <div class="corner-accent ca-tr"></div>
+            <div class="corner-accent ca-bl"></div>
+            <div class="corner-accent ca-br"></div>
+ 
+            <div class="modal-logo">CAR MARKET</div>
+            <div class="modal-tagline">Member Access</div>
+ 
+            <div class="divider">
+                <div class="divider-line"></div>
+                <div class="divider-text">Login</div>
+                <div class="divider-line"></div>
+            </div>
+ 
+            <div class="field">
+                <label>Email</label>
+                <input type="email" id="login-email" placeholder="you@example.com" />
+            </div>
+ 
+            <div class="field">
+                <label>Password</label>
+                <input type="password" id="login-pw" placeholder="••••••••" />
+                <button class="eye-btn" onclick="togglePw()" aria-label="Toggle password">👁</button>
+            </div>
+ 
+           
+ 
+            <button class="btn-login" onclick="doLogin()">ACCESS</button>
+ 
+            <div class="login-error" id="login-error">Please enter your email and password.</div>
+        </div>
+    </div>
+
+    
+    <div id="login-toast">
+        <span id="login-toast-icon">✓</span>
+        <span>Welcome! Access granted.</span>
+    </div>
+ 
+   
+    <nav>
+        <a href="index.html" class="active">Home</a>
+        <a href="product.html">Products</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+ 
+    <h1>Car Market</h1>
+ 
+    <div class="home">
+        <img class="aaa" src="aaa.jpg" alt="Car">
+    </div>
+ 
+    <section class="para">
+        <h2 id="text">Welcome to Car Market</h2>
+        <button id="change" onclick="changeText()">Click Here</button>
+    </section>
+ 
+    <script src="Script.js"></script>
+ 
+
+ 
+</body>
+</html>

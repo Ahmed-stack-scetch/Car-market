@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Products – AutoElite</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="edit.css">
+
+</head>
+<body>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="product.html" class="active">Products</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+<!-- Admin bar — admin only -->
+<div class="admin-bar" id="admin-bar" style="display:none">
+  <span class="admin-badge">Admin Mode Active</span>
+  <button class="btn-add-product" onclick="openAddModal()">
+    + Add Product
+  </button>
+</div>
+
+<div class="page-title">
+  <h1>Cars List</h1>
+  <p>Click on any car to explore full details</p>
+</div>
+
+<div class="grid" id="cars-grid">
+  <div class="loading">
+    <div class="spinner"></div>
+    <span>Loading cars...</span>
+  </div>
+</div>
+
+<footer>© 2025 AutoElite — Premium Car Showroom</footer>
+
+<!--  Add Product Modal  -->
+<div class="modal-overlay" id="add-modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeAddModal()">✕</button>
+    <h2>Add Product</h2>
+    <div class="field-group">
+      <label>Car Name</label>
+      <input type="text" id="f-name" placeholder="e.g. Aston Martin DB11">
+    </div>
+    <div class="field-group">
+      <label>Price (USD)</label>
+      <input type="number" id="f-price" placeholder="e.g. 150000">
+    </div>
+    <div class="field-group">
+      <label>Image URL</label>
+      <input type="text" id="f-image" placeholder="https://... or filename.jpg">
+    </div>
+    <div class="field-group">
+      <label>Description</label>
+      <textarea id="f-desc" placeholder="Short description of the car..."></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-submit" id="btn-submit-add" onclick="submitProduct()">Save Product</button>
+      <button class="btn-cancel" onclick="closeAddModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm Delete Modal  -->
+<div class="confirm-modal" id="confirm-modal">
+  <div class="confirm-box">
+    <div class="icon">🗑️</div>
+    <h3>Delete Car?</h3>
+    <p>This will permanently remove the car from the list.</p>
+    <div class="confirm-actions">
+      <button class="btn-confirm-del" id="btn-confirm-del" onclick="confirmDelete()">Delete</button>
+      <button class="btn-confirm-cancel" onclick="closeConfirm()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!--    Javascript    -->
+
+<script>
+  const API = 'http://localhost:3000/cars';
+
+  //  Auth 
+  function isAdmin() {
+    return sessionStorage.getItem('userRole') === 'admin';
+  }
+
+  //  Fetch all cars (GET) 
+  async function loadCars() {
+    const grid = document.getElementById('cars-grid');
+    grid.innerHTML = '<div class="loading"><div class="spinner"></div><span>Loading cars...</span></div>';
+
+    try {
+      const res = await fetch(API);
+      if (!res.ok) throw new Error('Server error ' + res.status);
+      const cars = await res.json();
+      renderGrid(cars);
+    } catch (err) {
+      grid.innerHTML = `
+        <div class="error-state">
+          <div class="error-icon">⚠️</div>
+          <h3>Server Not Running</h3>
+          <p>Make sure json-server is running on port 3000<br>
+          <code style="color:var(--red);font-size:12px">npm run frontend</code></p>
+          <button class="btn-retry" onclick="loadCars()">Retry</button>
+        </div>`;
+    }
+  }
+
+  //  Render grid 
+  function renderGrid(cars) {
+    const grid   = document.getElementById('cars-grid');
+    const admin  = isAdmin();
+
+    document.getElementById('admin-bar').style.display = admin ? 'flex' : 'none';
+    grid.innerHTML = '';
+
+    if (!cars.length) {
+      grid.innerHTML = '<div class="loading"><span>No cars found.</span></div>';
+      return;
+    }
+
+    cars.forEach(car => {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'card-wrapper';
+
+      wrapper.innerHTML = `
+        ${car.isNew ? '<span class="new-badge">New</span>' : ''}
+        ${admin ? `<button class="btn-delete" onclick="askDelete('${car.id}')" title="Delete">✕</button>` : ''}
+        <a class="car-card" href="${car.carKey ? 'info.html?car=' + car.carKey : '#'}">
+          <img src="${car.image}" alt="${car.name}"
+               onerror="this.src='https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600&q=80'">
+          <div class="car-card-body">
+            <h3>${car.name}</h3>
+            <div class="car-price">$${Number(car.price).toLocaleString()}</div>
+            <div class="car-desc">${car.description}</div>
+            <span class="view-btn">View Details →</span>
+          </div>
+        </a>`;
+
+      grid.appendChild(wrapper);
+    });
+  }
+
+  // ── Add Product (POST) ────────────────────────────────────────
+  function openAddModal() {
+    document.getElementById('add-modal').classList.add('open');
+    document.getElementById('f-name').focus();
+  }
+  function closeAddModal() {
+    document.getElementById('add-modal').classList.remove('open');
+    ['f-name','f-price','f-image','f-desc'].forEach(id => document.getElementById(id).value = '');
+    setSubmitLoading(false);
+  }
+
+  function setSubmitLoading(on) {
+    const btn = document.getElementById('btn-submit-add');
+    btn.disabled = on;
+    btn.innerHTML = on
+      ? '<span class="btn-spinner"></span> Saving...'
+      : 'Save Product';
+  }
+
+  async function submitProduct() {
+    const name  = document.getElementById('f-name').value.trim();
+    const price = document.getElementById('f-price').value.trim();
+    const image = document.getElementById('f-image').value.trim()
+                  || 'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600&q=80';
+    const desc  = document.getElementById('f-desc').value.trim();
+
+    if (!name || !price) { showToast('⚠️ Please fill in Name and Price'); return; }
+
+    setSubmitLoading(true);
+
+    const newCar = {
+      
+      name,
+      price:       Number(price),
+      image,
+      description: desc || 'Premium automobile',
+      isNew:       true
+    };
+
+    try {
+      const res = await fetch(API, {
+        method:  'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body:    JSON.stringify(newCar)
+      });
+      if (!res.ok) throw new Error('POST failed');
+      closeAddModal();
+      await loadCars();
+      showToast('✅ Product added successfully!');
+    } catch {
+      setSubmitLoading(false);
+      showToast('❌ Failed to add — is the server running?');
+    }
+  }
+
+  // Delete Product
+  let pendingDeleteId = null;
+
+  function askDelete(id) {
+    pendingDeleteId = id;
+    document.getElementById('confirm-modal').classList.add('open');
+  }
+  function closeConfirm() {
+    pendingDeleteId = null;
+    document.getElementById('confirm-modal').classList.remove('open');
+    setDeleteLoading(false);
+  }
+
+  function setDeleteLoading(on) {
+    const btn = document.getElementById('btn-confirm-del');
+    btn.disabled = on;
+    btn.innerHTML = on
+      ? '<span class="btn-spinner"></span> Deleting...'
+      : 'Delete';
+  }
+
+  async function confirmDelete() {
+    if (!pendingDeleteId) return;
+    setDeleteLoading(true);
+
+    try {
+      const res = await fetch(`${API}/${pendingDeleteId}`, { method: 'DELETE' });
+      if (!res.ok) throw new Error('DELETE failed');
+      closeConfirm();
+      await loadCars();
+      showToast('🗑️ Product removed.');
+    } catch {
+      setDeleteLoading(false);
+      showToast('❌ Failed to delete — is the server running?');
+    }
+  }
+
+  //  Toast 
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3200);
+  }
+
+  // ── Close modals on overlay click ─────────────────────────────
+  document.getElementById('add-modal').addEventListener('click', e => {
+    if (e.target === document.getElementById('add-modal')) closeAddModal();
+  });
+  document.getElementById('confirm-modal').addEventListener('click', e => {
+    if (e.target === document.getElementById('confirm-modal')) closeConfirm();
+  });
+
+  // ── Init ──────────────────────────────────────────────────────
+  loadCars();
+</script>
+</body>
+</html>
